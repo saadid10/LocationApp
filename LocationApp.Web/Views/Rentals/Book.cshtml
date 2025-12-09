@@ -1,0 +1,19 @@
+@model LocationApp.Core.Models.Vehicule
+@{
+    ViewData["Title"] = "Confirmer Réservation";
+}
+
+<h2>Confirmer la Réservation</h2>
+
+<div class="card">
+    <div class="card-body">
+        <h4 class="card-title">@Model.Marque @Model.Modele</h4>
+        <p>Voulez-vous vraiment réserver ce véhicule pour aujourd'hui ?</p>
+        
+        <form asp-action="Confirm" method="post">
+            <input type="hidden" name="vehiculeId" value="@Model.Id" />
+            <button type="submit" class="btn btn-success">Oui, Confirmer</button>
+            <a href="/" class="btn btn-secondary">Annuler</a>
+        </form>
+    </div>
+</div>

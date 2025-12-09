@@ -27,7 +27,7 @@ bool ValiderEmail(string email)
 // Fonction de génération PDF avec QR Code redimensionné et fichier unique
 void GenererBonLocation(int idClient, int idVehicule)
 {
-    string nomFichier = $"bon_location_client{idClient}_vehicule{vid}_{DateTime.Now.Ticks}.pdf";
+    string nomFichier = $"bon_location_client{idClient}_vehicule{idVehicule}_{DateTime.Now.Ticks}.pdf";
 
     Document doc = new Document(PageSize.A4);
     PdfWriter.GetInstance(doc, new FileStream(nomFichier, FileMode.Create));
@@ -52,6 +52,7 @@ void GenererBonLocation(int idClient, int idVehicule)
     doc.Close();
     Console.WriteLine($"PDF généré : {nomFichier}");
 }
+
 
 while (true)
 {

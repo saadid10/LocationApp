@@ -1,0 +1,26 @@
+CREATE DATABASE LocationDB;
+GO
+USE LocationDB;
+
+-- TABLE CLIENT
+CREATE TABLE Clients(
+    Id INT IDENTITY PRIMARY KEY,
+    Nom NVARCHAR(100),
+    Email NVARCHAR(100)
+);
+
+-- TABLE VEHICULE
+CREATE TABLE Vehicules(
+    Id INT IDENTITY PRIMARY KEY,
+    Marque NVARCHAR(100),
+    Modele NVARCHAR(100),
+    Disponible BIT
+);
+
+-- TABLE LOCATION
+CREATE TABLE Locations(
+    Id INT IDENTITY PRIMARY KEY,
+    ClientId INT,
+    VehiculeId INT,
+    DateLocation DATETIME
+);

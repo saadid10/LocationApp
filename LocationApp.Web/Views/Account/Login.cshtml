@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Connexion";
+}
+
+<h2>Connexion</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<form asp-action="Login" method="post">
+    <div class="form-group mb-3">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Se connecter</button>
+    <a href="/Account/Register" class="btn btn-link">Pas de compte ? Créer un compte</a>
+</form>

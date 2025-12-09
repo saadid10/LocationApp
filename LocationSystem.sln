@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LocationApp.Core", "LocationApp.Core\LocationApp.Core.csproj", "{5F7894F4-B44C-4858-ADF3-BD92524C1EF6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LocationApp.Admin", "LocationApp.Admin\LocationApp.Admin.csproj", "{30FBFF6B-28C8-45F2-AE85-22058E8F6D6E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LocationApp.Web", "LocationApp.Web\LocationApp.Web.csproj", "{4FC33586-DA86-45D6-829A-F7FD54F6AD4F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5F7894F4-B44C-4858-ADF3-BD92524C1EF6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5F7894F4-B44C-4858-ADF3-BD92524C1EF6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5F7894F4-B44C-4858-ADF3-BD92524C1EF6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5F7894F4-B44C-4858-ADF3-BD92524C1EF6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{30FBFF6B-28C8-45F2-AE85-22058E8F6D6E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{30FBFF6B-28C8-45F2-AE85-22058E8F6D6E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{30FBFF6B-28C8-45F2-AE85-22058E8F6D6E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{30FBFF6B-28C8-45F2-AE85-22058E8F6D6E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4FC33586-DA86-45D6-829A-F7FD54F6AD4F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4FC33586-DA86-45D6-829A-F7FD54F6AD4F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4FC33586-DA86-45D6-829A-F7FD54F6AD4F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4FC33586-DA86-45D6-829A-F7FD54F6AD4F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

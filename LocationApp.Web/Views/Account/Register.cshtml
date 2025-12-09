@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "Inscription";
+}
+
+<h2>Inscription</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<form asp-action="Register" method="post">
+    <div class="form-group mb-3">
+        <label>Nom</label>
+        <input type="text" name="nom" class="form-control" required />
+    </div>
+    <div class="form-group mb-3">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-success">Créer Compte</button>
+    <a href="/Account/Login" class="btn btn-link">Déjà un compte ? Se connecter</a>
+</form>

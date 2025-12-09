@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Outfit:wght@300;400&display=swap');
+
+:root {
+    --primary-color: #D4AF37;
+    /* Gold */
+    --secondary-color: #C5A028;
+    /* Darker Gold */
+    --dark-bg: #121212;
+    /* Rich Black */
+    --card-bg: rgba(20, 20, 20, 0.8);
+    --text-color: #F5F5F5;
+}
+
+body {
+    background: radial-gradient(circle at top right, #1a1a1a, #000000);
+    color: var(--text-color);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    flex-shrink: 0;
+}
+
+.container {
+    flex: 1 0 auto;
+}
+
+/* Navbar */
+.navbar {
+    background: rgba(18, 18, 18, 0.9) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: none !important;
+    /* REQUESTED: Remove line */
+    box-shadow: none;
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    /* Luxury Font */
+    color: var(--primary-color) !important;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.7) !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--primary-color) !important;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+/* 3D Cards */
+.card {
+    background: var(--card-bg);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    /* Subtle Gold Border */
+    border-radius: 8px;
+    /* Sharper corners for luxury feel */
+    color: white;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    transform-style: preserve-3d;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-color: var(--primary-color);
+}
+
+.card-img-top {
+    transition: transform 0.5s ease;
+    filter: brightness(0.9);
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+    /* Brighten on hover */
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border: 1px solid var(--secondary-color);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    color: black;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+    /* Luxury sharp buttons */
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+    color: black;
+}
+
+.badge {
+    font-size: 0.9rem;
+    padding: 0.5em 1em;
+    border-radius: 4px;
+    background-color: rgba(212, 175, 55, 0.15) !important;
+    /* Gold Tint */
+    color: var(--primary-color) !important;
+    border: 1px solid var(--primary-color);
+}
+
+/* Titles */
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary-color);
+    letter-spacing: 1px;
+}
+
+.display-4 {
+    font-weight: 700;
+    background: linear-gradient(to right, var(--primary-color), #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 2rem;
+}
+
+/* Footer */
+footer {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.4);
+    padding-top: 3rem;
+    padding-bottom: 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+footer a {
+    color: var(--primary-color);
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+footer a:hover {
+    color: white;
+}

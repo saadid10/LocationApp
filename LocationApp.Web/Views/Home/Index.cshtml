@@ -1,0 +1,52 @@
+﻿@model List<LocationApp.Core.Models.Vehicule>
+@{
+    ViewData["Title"] = "Accueil";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Bienvenue chez LocationVoitures</h1>
+    <p>Choisissez votre véhicule et réservez en quelques clics.</p>
+</div>
+
+<div class="row mt-5">
+    @foreach (var v in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                @if(!string.IsNullOrEmpty(v.Photo))
+                {
+                    <img src="/images/@v.Photo" class="card-img-top" alt="@v.Marque @v.Modele" style="height: 200px; object-fit: cover;">
+                }
+                else
+                {
+                    <img src="https://via.placeholder.com/300x200?text=No+Image" class="card-img-top" alt="No Image">
+                }
+                <div class="card-body">
+                    <h5 class="card-title">@v.Marque @v.Modele</h5>
+                    <p class="card-text">
+                        <span class="badge bg-info text-dark">@v.TarifJournalier DH / jour</span>
+                    </p>
+                    <p class="card-text">
+                        Status: 
+                        @if(v.Disponible) 
+                        { 
+                            <span class="text-success fw-bold">Disponible</span> 
+                        } 
+                        else 
+                        { 
+                            <span class="text-danger fw-bold">Loué</span> 
+                        }
+                    </p>
+                    @if(v.Disponible)
+                    {
+                        <a href="/Rentals/Book/@v.Id" class="btn btn-primary">Réserver</a>
+                    }
+                    else
+                    {
+                        <button class="btn btn-secondary" disabled>Indisponible</button>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
