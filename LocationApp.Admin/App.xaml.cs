@@ -12,6 +12,11 @@ namespace LocationApp.Admin;
         public App()
         {
             this.DispatcherUnhandledException += App_DispatcherUnhandledException;
+            try {
+                new LocationApp.Core.Data.Database().Initialize();
+            } catch (Exception ex) {
+                MessageBox.Show($"Erreur connexion BDD: {ex.Message}");
+            }
         }
 
         private void App_DispatcherUnhandledException(object sender, System.Windows.Threading.DispatcherUnhandledExceptionEventArgs e)

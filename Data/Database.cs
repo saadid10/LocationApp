@@ -5,7 +5,7 @@ namespace LocationApp.Data
     public class Database
     {
         private string connectionString = 
-            "Server=DESKTOP-0P19OEK\\SQLEXPRESS;Database=LocationDB;Trusted_Connection=True;";
+            "Server=.\\SQLEXPRESS;Database=LocationDB;Trusted_Connection=True;TrustServerCertificate=True;";
 
         public Database()
         {
@@ -21,7 +21,7 @@ namespace LocationApp.Data
         private void CreateDatabaseIfNotExists()
         {
             string masterConnection = 
-                "Server=DESKTOP-0P19OEK\\SQLEXPRESS;Database=master;Trusted_Connection=True;";
+                "Server=.\\SQLEXPRESS;Database=master;Trusted_Connection=True;TrustServerCertificate=True;";
 
             using (SqlConnection conn = new SqlConnection(masterConnection))
             {

@@ -28,7 +28,7 @@ public class RentalsController : Controller
     }
 
     [HttpPost]
-    public IActionResult Confirm(int vehiculeId)
+    public IActionResult Confirm(int vehiculeId, DateTime dateDebut, int nombreJours)
     {
         var clientId = HttpContext.Session.GetInt32("ClientId");
         if (clientId == null) return RedirectToAction("Login", "Account");
@@ -37,7 +37,8 @@ public class RentalsController : Controller
         {
             ClientId = clientId.Value,
             VehiculeId = vehiculeId,
-            DateLocation = DateTime.Now
+            DateLocation = dateDebut,
+            NombreJours = nombreJours
         });
 
         // Generer PDF (Optionnel, non implementé dans Web pour l'instant sauf si download)

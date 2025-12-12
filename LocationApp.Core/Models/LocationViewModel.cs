@@ -9,4 +9,5 @@ public class LocationViewModel
     public int VehiculeId { get; set; }
     public string NomVehicule { get; set; }
     public DateTime DateLocation { get; set; }
+    public int NombreJours { get; set; }
 }

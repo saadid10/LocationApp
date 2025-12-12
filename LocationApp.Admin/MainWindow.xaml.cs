@@ -24,8 +24,16 @@ public partial class MainWindow : Window
 
     private void BtnClients_Click(object sender, RoutedEventArgs e)
     {
-         var win = new ClientsWindow();
-         win.Show();
+        try 
+        {
+            // Debug: MessageBox.Show("Ouverture de la fenêtre clients...");
+            var win = new ClientsWindow();
+            win.Show();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Erreur ouverture Clients: {ex.Message}\n\n{ex.StackTrace}");
+        }
     }
 
     private void BtnLocations_Click(object sender, RoutedEventArgs e)

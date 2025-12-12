@@ -11,6 +11,14 @@
         <p>Voulez-vous vraiment réserver ce véhicule pour aujourd'hui ?</p>
         
         <form asp-action="Confirm" method="post">
+            <div class="mb-3">
+                <label for="dateDebut" class="form-label">Date de début</label>
+                <input type="date" class="form-control" name="dateDebut" required value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="mb-3">
+                <label for="nombreJours" class="form-label">Nombre de jours</label>
+                <input type="number" class="form-control" name="nombreJours" min="1" value="1" required />
+            </div>
             <input type="hidden" name="vehiculeId" value="@Model.Id" />
             <button type="submit" class="btn btn-success">Oui, Confirmer</button>
             <a href="/" class="btn btn-secondary">Annuler</a>

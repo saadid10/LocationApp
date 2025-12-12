@@ -6,4 +6,5 @@ public class Location
     public int ClientId { get; set; }
     public int VehiculeId { get; set; }
     public DateTime DateLocation { get; set; }
+    public int NombreJours { get; set; }
 }

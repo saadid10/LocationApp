@@ -37,11 +37,18 @@ public partial class AddLocationWindow : Window
         var client = (Client)CmbClients.SelectedItem;
         var vehicule = (Vehicule)CmbVehicules.SelectedItem;
 
+        if (!int.TryParse(TxtDuree.Text, out int nbJours) || nbJours < 1)
+        {
+            MessageBox.Show("Durée jour invalide");
+            return;
+        }
+
         var loc = new Location
         {
             ClientId = client.Id,
             VehiculeId = vehicule.Id,
-            DateLocation = DpDate.SelectedDate.Value
+            DateLocation = DpDate.SelectedDate.Value,
+            NombreJours = nbJours
         };
 
         try
@@ -50,7 +57,7 @@ public partial class AddLocationWindow : Window
             _locationService.AjouterLocation(loc);
 
             // 2. Generate PDF
-            _pdfService.GenererBonLocation(client.Id, vehicule.Id);
+            _pdfService.GenererBonLocation(client.Nom, $"{vehicule.Marque} {vehicule.Modele}", loc.DateLocation, loc.NombreJours);
             MessageBox.Show("Location enregistrée et PDF généré (bon_location.pdf).");
 
             // 3. Send Email (Async fire and forget for UI responsiveness, or simple try catch)

@@ -4,6 +4,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddSession();
 
+// Init DB
+try {
+   new LocationApp.Core.Data.Database().Initialize();
+} catch {}
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

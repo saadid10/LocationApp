@@ -16,6 +16,7 @@
                     <DataGridTextColumn Header="Client" Binding="{Binding NomClient}" Width="150"/>
                     <DataGridTextColumn Header="Véhicule" Binding="{Binding NomVehicule}" Width="200"/>
                     <DataGridTextColumn Header="Date Location" Binding="{Binding DateLocation, StringFormat=dd/MM/yyyy}" Width="100"/>
+                    <DataGridTextColumn Header="Durée (Jours)" Binding="{Binding NombreJours}" Width="100"/>
                     <DataGridTemplateColumn Header="Actions" Width="*">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>

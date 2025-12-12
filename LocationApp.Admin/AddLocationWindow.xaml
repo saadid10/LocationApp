@@ -10,7 +10,10 @@
         <ComboBox x:Name="CmbVehicules" Margin="0,0,0,10" DisplayMemberPath="Modele" SelectedValuePath="Id"/>
 
         <TextBlock Text="Date de Début :" FontWeight="Bold"/>
-        <DatePicker x:Name="DpDate" Margin="0,0,0,20"/>
+        <DatePicker x:Name="DpDate" Margin="0,0,0,10"/>
+        
+        <TextBlock Text="Durée (Jours) :" FontWeight="Bold"/>
+        <TextBox x:Name="TxtDuree" Margin="0,0,0,20" Text="1"/>
 
         <Button Content="Valider la Location" Height="30" Click="BtnValider_Click"/>
     </StackPanel>

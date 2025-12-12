@@ -4,10 +4,15 @@ namespace LocationApp.Core.Data
 {
     public class Database
     {
-        private string connectionString = 
-            "Server=DESKTOP-0P19OEK\\SQLEXPRESS;Database=LocationDB;Trusted_Connection=True;";
+        private string connectionString = "Server=.\\SQLEXPRESS;Database=LocationDB;Trusted_Connection=True;TrustServerCertificate=True;";
+        
+        private SqlConnection _con;
 
         public Database()
+        {
+        }
+
+        public void Initialize()
         {
             CreateDatabaseIfNotExists();
             CreateTablesIfNotExists();
@@ -21,7 +26,7 @@ namespace LocationApp.Core.Data
         private void CreateDatabaseIfNotExists()
         {
             string masterConnection = 
-                "Server=DESKTOP-0P19OEK\\SQLEXPRESS;Database=master;Trusted_Connection=True;";
+                "Server=.\\SQLEXPRESS;Database=master;Trusted_Connection=True;TrustServerCertificate=True;";
 
             using (SqlConnection conn = new SqlConnection(masterConnection))
             {
@@ -94,6 +99,14 @@ namespace LocationApp.Core.Data
 
                 SqlCommand cmdLocations = new SqlCommand(locationsTable, conn);
                 cmdLocations.ExecuteNonQuery();
+                // MIGRATION: Ajout colonne NombreJours si pas existe
+                string alterLocations = @"
+                IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'Locations' AND COLUMN_NAME = 'NombreJours')
+                BEGIN
+                    ALTER TABLE Locations ADD NombreJours INT DEFAULT 1;
+                END";
+                SqlCommand cmdAlterLoc = new SqlCommand(alterLocations, conn);
+                cmdAlterLoc.ExecuteNonQuery();
             }
         }
     }

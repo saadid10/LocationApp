@@ -62,7 +62,7 @@ public partial class LocationsWindow : Window
              try
              {
                 var pdfService = new LocationApp.Core.Services.PdfService();
-                pdfService.GenererBonLocation(loc.ClientId, loc.VehiculeId);
+                pdfService.GenererBonLocation(loc.NomClient, loc.NomVehicule, loc.DateLocation, loc.NombreJours);
                 MessageBox.Show($"Bon de location généré pour {loc.NomClient} !");
              }
              catch(Exception ex)
